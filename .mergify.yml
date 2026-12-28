@@ -2,10 +2,3 @@ conflict_resolvers:
   - auto: true
 queue_rules:
   - name: default
-pull_request_rules:
-  - name: cut
-    conditions:
-      - head = cut
-    actions:
-      delete_head_branch:
-        force: true
