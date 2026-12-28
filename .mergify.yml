@@ -1,41 +1,11 @@
+conflict_resolvers:
+  - auto: true
+queue_rules:
+  - name: default
 pull_request_rules:
-  - name: comment by name
+  - name: cut
     conditions:
-      - base = main
+      - head = cut
     actions:
-      comment:
-        bot_account: alonesusvictim
-        message: "test A: comment in the name of a person who has no role here"
-  - name: comment by author
-    conditions:
-      - base = main
-    actions:
-      comment:
-        bot_account: "{{ author }}"
-        message: "test B: comment in the name of the author"
-  - name: review by name
-    conditions:
-      - base = main
-    actions:
-      review:
-        type: COMMENT
-        bot_account: alonesusvictim
-        message: "test C: review in the name of a person who has no role here"
-  - name: edit by author
-    conditions:
-      - head = fix-typo
-    actions:
-      edit:
-        bot_account: "{{ author }}"
-        draft: true
-  - name: update by author
-    conditions:
-      - head = add-notes
-    actions:
-      update:
-        bot_account: "{{ author }}"
-  - name: update as mergify
-    conditions:
-      - head = add-links
-    actions:
-      update:
+      delete_head_branch:
+        force: true
